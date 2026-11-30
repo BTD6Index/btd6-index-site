@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import ChallengePage from "./ChallengePage";
 import BitSet from "bitset";
 import { defaultRules, editRule } from "../../util/rules";
+import ModWarningBanner from "../../util/ModWarningBanner";
 
 function TwoMPCTable() {
     const [apiResult, setApiResult] = useState(null);
@@ -99,5 +100,6 @@ export default function TwoMPC() {
         return fieldValue || 'N/A';
     }}
     rules={allRules}
+    banner={<ModWarningBanner />}
     />
 };

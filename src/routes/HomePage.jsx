@@ -1,8 +1,10 @@
 import PageTitle from "../util/PageTitle";
+import ModWarningBanner from "../util/ModWarningBanner";
 
 function HomePage() {
     return <>
         <PageTitle>High-Level Bloons TD 6 Challenges</PageTitle>
+        <ModWarningBanner />
         <p>We are a community of Bloons TD 6 players tracking various community-created challenges.</p>
         <p>Support us using the in-game creator code <strong>BTD6INDEX</strong></p>
         <h2>Popular Challenges</h2>

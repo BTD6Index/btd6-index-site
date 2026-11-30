@@ -53,6 +53,7 @@ export default function ChallengePage({
     disableOG = false,
     fieldsInvisible = false,
     alternateFormats = {},
+    banner = null,
     hasVersion = false,
     rules,
     canDownloadCSV = false
@@ -172,6 +173,7 @@ export default function ChallengePage({
 
     return <>
         <PageTitle>{header}</PageTitle>
+        {banner}
         <Helmet>
             <meta name="description" content={description} />
         </Helmet>

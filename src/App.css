@@ -324,3 +324,12 @@ dd {
 .balance-miscellaneous {
   list-style-type: "🟦";
 }
+.warningBanner {
+  background-color: #4a3500;
+  border: 2px solid #ffb300;
+  border-radius: 0.3em;
+  color: #ffe08a;
+  padding: 0.6em 1em;
+  margin: 0.8em 0;
+  max-width: 60rem;
+}
