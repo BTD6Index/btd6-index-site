@@ -323,5 +323,17 @@
         "500": "Megalodon",
         "050": "Giganotosaurus",
         "005": "Pou\u0101kai"
+    },
+    "Bloonscrapper": {
+        "xyz": "Base Bloonscrapper",
+        "300": "Xenofitted Bloonchipper",
+        "030": "Scrap Chomper",
+        "003": "All-Terrain Vac",
+        "400": "Super Warp Funnel",
+        "040": "Scrap Belcher",
+        "004": "Red-Activated Grind Engine",
+        "500": "Omni-Scrapper",
+        "050": "Molten Maw",
+        "005": "Roving Instrument Of Termination"
     }
 }
