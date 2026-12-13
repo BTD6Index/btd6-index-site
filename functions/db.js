@@ -1,5 +1,12 @@
 import pg from 'pg';
 
+// Postgres returns COUNT(*) etc. as bigint (int8), which node-postgres parses
+// as a string by default. Parse it as a number when it fits safely.
+pg.types.setTypeParser(pg.types.builtins.INT8, (val) => {
+  const num = Number(val);
+  return Number.isSafeInteger(num) ? num : val;
+});
+
 /**
  * Database utility module for Cloudflare Hyperdrive with PostgreSQL
  * Provides a D1-like API interface for compatibility with existing code
