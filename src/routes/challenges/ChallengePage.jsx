@@ -11,6 +11,7 @@ import { useSearchParams } from "react-router-dom";
 import { DebounceInput } from "react-debounce-input";
 import RulesModal from "../../util/modal"
 import useCheckIfVerifier from "../../util/useCheckIfVerifier";
+import ModWarningBanner from "../../util/ModWarningBanner";
 
 function SortByWidget({sortBy, toggleSortBy, sortByKey}) {
     let sortIcon = "/sort.svg";
@@ -53,7 +54,7 @@ export default function ChallengePage({
     disableOG = false,
     fieldsInvisible = false,
     alternateFormats = {},
-    banner = null,
+    banner = <ModWarningBanner />,
     hasVersion = false,
     rules,
     canDownloadCSV = false
