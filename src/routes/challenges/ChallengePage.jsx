@@ -297,7 +297,7 @@ export default function ChallengePage({
                                                 fields.concat(altFields).map(field => [
                                                     field, Array.isArray(completion[field]) ? JSON.stringify(completion[field]) : completion[field]
                                                 ])
-                                            )}>Notes</a></td>
+                                            )} target="_blank" rel="noopener noreferrer">Notes</a></td>
                                             {!disableOG && <td>{completion.og ? <a href={`/${challenge}/extra-info?` + new URLSearchParams(
                                                 fields.map(field =>  [
                                                     field, Array.isArray(completion[field]) ? JSON.stringify(completion[field]) : completion[field]
