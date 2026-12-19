@@ -1,6 +1,7 @@
 import { withAuthenticationRequired } from "@auth0/auth0-react"
 import useCheckIfAdmin from "../../../util/useCheckIfAdmin";
 import useAccessToken from "../../../util/useAccessToken";
+import parseUploadResponse from "../../../util/parseUploadResponse";
 import { useRef, useCallback, useState } from "react";
 import MapSelect from "../../../util/MapSelect";
 import PageTitle from "../../../util/PageTitle";
@@ -28,10 +29,7 @@ const AddChimpsStart = withAuthenticationRequired(() => {
                     Authorization: `Bearer ${token}`
                 }
             });
-            const resJson = await res.json();
-            if ('error' in resJson) {
-                throw new Error(resJson.error);
-            }
+            await parseUploadResponse(res);
             alert('Successfully added CHIMPS start.');
         } catch (e) {
             alert(`Error adding CHIMPS start: ${e.message}`);

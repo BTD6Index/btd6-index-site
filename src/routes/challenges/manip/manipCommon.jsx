@@ -3,6 +3,7 @@ import { useCallback, useState, useEffect, Fragment } from "react";
 import { imageObjectRegex } from "../../../util/imageObjectRegex";
 import useAccessToken from "../../../util/useAccessToken";
 import useForceReload from "../../../util/useForceReload";
+import parseUploadResponse from "../../../util/parseUploadResponse";
 
 function useSubmitCallback({formRef, challenge, oldLink, setEditParams, forceReload: forceReloadVar, setSubmissionInProgress}) {
     const getToken = useAccessToken();
@@ -28,21 +29,17 @@ function useSubmitCallback({formRef, challenge, oldLink, setEditParams, forceRel
                     Authorization: `Bearer ${token}`
                 }
             });
-            result = await result.json();
-            if ('error' in result) {
-                throw new Error(result.error);
-            } else {
-                window.alert(result.inserted ? `Successfully registered ${challenge}` : `${challenge} already exists`);
-                if (setEditParams) {
-                    let newParams = {};
-                    for (let dataKey of formData.keys()) {
-                        if (dataKey.startsWith('edited-')) {
-                            newParams[dataKey.substring(7)] = formData.get(dataKey.substring(7)) ?? formData.get(dataKey);
-                        }
+            result = await parseUploadResponse(result);
+            window.alert(result.inserted ? `Successfully registered ${challenge}` : `${challenge} already exists`);
+            if (setEditParams) {
+                let newParams = {};
+                for (let dataKey of formData.keys()) {
+                    if (dataKey.startsWith('edited-')) {
+                        newParams[dataKey.substring(7)] = formData.get(dataKey.substring(7)) ?? formData.get(dataKey);
                     }
-                    forceReloadVar();
-                    setEditParams(newParams, {replace: true});
                 }
+                forceReloadVar();
+                setEditParams(newParams, {replace: true});
             }
         }).catch(error => {
             window.alert(`Error adding ${challenge}: ${error.message}`);

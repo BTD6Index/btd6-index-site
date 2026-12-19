@@ -2,6 +2,7 @@ import { withAuthenticationRequired } from "@auth0/auth0-react";
 import useCheckIfAdmin from "../../../util/useCheckIfAdmin";
 import { useCallback, useEffect, useRef } from "react";
 import useAccessToken from "../../../util/useAccessToken";
+import parseUploadResponse from "../../../util/parseUploadResponse";
 import PageTitle from "../../../util/PageTitle";
 import { useState } from "react";
 import { useSearchParams } from "react-router-dom";
@@ -30,10 +31,7 @@ function ManipMap() {
                     Authorization: `Bearer ${token}`
                 }
             });
-            const resJson = await res.json();
-            if ('error' in resJson) {
-                throw new Error(resJson.error);
-            }
+            await parseUploadResponse(res);
             alert(`Successfully ${searchParams.get('map') ? 'edited' : 'added'} map.`);
             if (searchParams.get('map')) {
                 setSearchParams({map: formData.get('map')});
