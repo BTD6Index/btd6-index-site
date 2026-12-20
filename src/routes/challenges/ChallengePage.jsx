@@ -302,7 +302,7 @@ export default function ChallengePage({
                                                 fields.map(field =>  [
                                                     field, Array.isArray(completion[field]) ? JSON.stringify(completion[field]) : completion[field]
                                                 ])
-                                            )}>Yes</a> : 'No'}</td>}
+                                            )} target="_blank" rel="noopener noreferrer">Yes</a> : 'No'}</td>}
                                             {!isLoading && isAuthenticated &&
                                                 <td>
                                                     {canEditOrVerify && <a href={`/edit-${challenge}-form?` + new URLSearchParams(
